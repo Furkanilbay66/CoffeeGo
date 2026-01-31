@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kahveci • Mini SaaS Demo</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  <!-- =======================================================
+       AUTH GATE (İlk açılışta sadece bu görünür)
+  ======================================================== -->
+  <div id="authGate" class="auth-gate">
+    <div class="auth-card">
+      <div class="brand"><span>☕</span> Kahveci</div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-target="#loginForm">Giriş Yap</button>
+        <button class="auth-tab" data-target="#registerForm">Kayıt Ol</button>
+      </div>
+
+      <!-- Giriş Formu -->
+      <form id="loginForm" class="auth-form">
+        <div class="field">
+          <label>E-posta</label>
+          <input type="email" name="email" placeholder="mail@ornek.com" required>
+        </div>
+        <div class="field">
+          <label>Şifre</label>
+          <input type="password" name="password" placeholder="••••••••" required minlength="6">
+        </div>
+        <button class="btn primary w-100" type="submit">Giriş Yap</button>
+        <p class="muted small mt8">Demo: Kayıt olup hemen giriş yapabilirsin.</p>
+        <p id="loginMsg" class="form-info" aria-live="polite"></p>
+      </form>
+
+      <!-- Kayıt Formu -->
+      <form id="registerForm" class="auth-form hidden">
+        <div class="grid-2">
+          <div class="field">
+            <label>Ad</label>
+            <input type="text" name="firstName" placeholder="Furkan" required>
+          </div>
+          <div class="field">
+            <label>Soyad</label>
+            <input type="text" name="lastName" placeholder="İlbay" required>
+          </div>
+        </div>
+        <div class="field">
+          <label>E-posta</label>
+          <input type="email" name="email" placeholder="mail@ornek.com" required>
+        </div>
+        <div class="field">
+          <label>Şifre</label>
+          <input type="password" name="password" placeholder="En az 6 karakter" required minlength="6">
+        </div>
+        <button class="btn primary w-100" type="submit">Hesap Oluştur</button>
+        <p id="registerMsg" class="form-info" aria-live="polite"></p>
+      </form>
+
+      <div class="auth-footer">
+        <button id="continueGuest" class="btn ghost w-100"><i class="fa-regular fa-eye"></i> Üye olmadan gez</button>
+        <p class="terms small">Devam ederek <a href="#terms">şartları</a> ve <a href="#privacy">gizliliği</a> kabul etmiş olursun.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       APP (Giriş yapınca görünür)
+  ======================================================== -->
+  <div id="app" class="app hidden">
+    <!-- Üst Navigasyon -->
+    <header class="site-header">
+      <div class="container nav">
+        <a class="logo" href="#"><span>☕</span> Kahveci</a>
+
+        <input id="nav-toggle" type="checkbox" />
+        <label for="nav-toggle" class="hamburger"><i class="fa-solid fa-bars"></i></label>
+
+        <ul class="menu">
+          <li><a class="active" href="#home">Ana Sayfa</a></li>
+          <li><a href="#menu">Menü</a></li>
+          <li><a href="#ozellikler">Özellikler</a></li>
+          <li><a href="#fiyat">Fiyatlandırma</a></li>
+          <li><a href="#yorumlar">Yorumlar</a></li>
+          <li><a href="#sss">SSS</a></li>
+          <li><a href="#hakkinda">Hakkında</a></li>
+          <li><a href="#iletisim">İletişim</a></li>
+          <li class="cart">
+            <button id="cartBtn" aria-label="Sepet">
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span id="cartCount">0</span>
+            </button>
+          </li>
+          <li>
+            <button id="logoutBtn" class="btn-sm outline" aria-label="Çıkış">
+              <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-left">
+          <h1>Buy me a <span>Coffee</span></h1>
+          <p>
+            Taze çekirdeklerin kokusu mutfağını sararken, ilk yudumla güne
+            <b>kendine özel</b> bir başlangıç yap. Kahveni seç, sıcaklığı hisset!
+          </p>
+          <div class="cta">
+            <a href="#menu" class="btn primary">Şimdi Sipariş Ver</a>
+            <a href="#ozellikler" class="btn ghost">Neden Biz?</a>
+          </div>
+
+          <div class="social">
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+          </div>
+        </div>
+        <div class="hero-right">
+          <img src="assets/sicakkahve.jpg" alt="Sıcak kahve" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Özellikler -->
+    <section id="ozellikler" class="features">
+      <div class="container">
+        <h2>Öne Çıkan Özellikler</h2>
+        <div class="grid-3">
+          <div class="feat">
+            <i class="fa-solid fa-crown"></i>
+            <h3>Özel Tarifler</h3>
+            <p>Barista onaylı tariflerle her fincanda tutarlılık.</p>
+          </div>
+          <div class="feat">
+            <i class="fa-solid fa-seedling"></i>
+            <h3>Doğa Dostu</h3>
+            <p>Geri dönüştürülebilir paket ve yerel tedarik.</p>
+          </div>
+          <div class="feat">
+            <i class="fa-solid fa-bolt"></i>
+            <h3>Hızlı Hazırlık</h3>
+            <p>Yoğun saatlerde bile saniyeler içinde sipariş.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menü Kartları -->
+    <section id="menu" class="menu-section">
+      <div class="container">
+        <h2>Popüler Kahveler</h2>
+        <div class="grid">
+          <article class="card">
+            <img src="assets/latte.jpg" alt="Latte" />
+            <div class="card-body">
+              <h3>Latte</h3>
+              <p>Süt köpüğüyle yumuşacık içim.</p>
+              <div class="price-row">
+                <span class="price" data-price="59">₺59</span>
+                <button class="add btn-sm" data-item="Latte" data-price="59">Sepete Ekle</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="assets/americano.jpg" alt="Americano" />
+            <div class="card-body">
+              <h3>Americano</h3>
+              <p>Net, sade ve dengeli tat.</p>
+              <div class="price-row">
+                <span class="price" data-price="49">₺49</span>
+                <button class="add btn-sm" data-item="Americano" data-price="49">Sepete Ekle</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="assets/mocha.jpg" alt="Mocha" />
+            <div class="card-body">
+              <h3>Mocha</h3>
+              <p>Çikolata dokunuşlu enerji.</p>
+              <div class="price-row">
+                <span class="price" data-price="69">₺69</span>
+                <button class="add btn-sm" data-item="Mocha" data-price="69">Sepete Ekle</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="assets/cappuccino.jpg" alt="Cappuccino" />
+            <div class="card-body">
+              <h3>Cappuccino</h3>
+              <p>Yoğun espresso, ipek köpük.</p>
+              <div class="price-row">
+                <span class="price" data-price="62">₺62</span>
+                <button class="add btn-sm" data-item="Cappuccino" data-price="62">Sepete Ekle</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fiyatlandırma -->
+    <section id="fiyat" class="pricing">
+      <div class="container">
+        <h2>Fiyatlandırma</h2>
+        <div class="grid-3">
+          <div class="price-card">
+            <h3>Temel</h3>
+            <p class="price-lg">₺0</p>
+            <ul>
+              <li>Ücretsiz üyelik</li>
+              <li>Temel menüye erişim</li>
+              <li>Mail desteği</li>
+            </ul>
+            <button class="btn ghost">Başla</button>
+          </div>
+          <div class="price-card featured">
+            <h3>Pro</h3>
+            <p class="price-lg">₺39/ay</p>
+            <ul>
+              <li>Özel kampanyalar</li>
+              <li>Öncelikli destek</li>
+              <li>Premium tarifler</li>
+            </ul>
+            <button class="btn primary">Yükselt</button>
+          </div>
+          <div class="price-card">
+            <h3>Takım</h3>
+            <p class="price-lg">₺99/ay</p>
+            <ul>
+              <li>10 kişiye kadar</li>
+              <li>Kurumsal fatura</li>
+              <li>Özel entegrasyon</li>
+            </ul>
+            <button class="btn ghost">İletişime Geç</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Yorumlar -->
+    <section id="yorumlar" class="testimonials">
+      <div class="container">
+        <h2>Kullanıcı Yorumları</h2>
+        <div class="grid-3">
+          <blockquote class="t-card">
+            “Sabah ritüelimin yeni yıldızı. Latte efsane!”
+            <cite>— Melis K.</cite>
+          </blockquote>
+          <blockquote class="t-card">
+            “Hızlı, temiz ve çok lezzetli. Bayıldım.”
+            <cite>— Oğuz A.</cite>
+          </blockquote>
+          <blockquote class="t-card">
+            “Paketler çevre dostu, tatlar şahane.”
+            <cite>— Sena D.</cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- SSS -->
+    <section id="sss" class="faq">
+      <div class="container">
+        <h2>Sık Sorulan Sorular</h2>
+        <details>
+          <summary>Kargo kaç günde gelir?</summary>
+          <p>Genellikle 1-3 iş günü içinde teslim edilir.</p>
+        </details>
+        <details>
+          <summary>İade politikası nedir?</summary>
+          <p>14 gün içinde koşulsuz iade.</p>
+        </details>
+        <details>
+          <summary>Kurumsal anlaşma yapıyor musunuz?</summary>
+          <p>Evet, teklif için iletişime geçebilirsiniz.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Hakkında -->
+    <section id="hakkinda" class="about">
+      <div class="container about-inner">
+        <img src="assets/kahvecekirdekleri.jpg" alt="Kahve çekirdekleri" />
+        <div>
+          <h2>Hakkımızda</h2>
+          <p>
+            Her fincanda <b>özenle kavrulmuş çekirdekler</b> ve <b>tutku</b> var.
+            Amacımız gününe minik ama anlamlı bir mutluluk eklemek.
+          </p>
+          <ul>
+            <li>Günlük taze kavrum</li>
+            <li>Yerel çiftçi iş birlikleri</li>
+            <li>Doğa dostu paketleme</li>
+          </ul>
+          <a href="#iletisim" class="btn primary">Bize Ulaş</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- İletişim -->
+    <section id="iletisim" class="contact">
+      <div class="container">
+        <h2>İletişim</h2>
+        <form id="contactForm" class="contact-form">
+          <input type="text" name="ad" placeholder="Ad Soyad" required />
+          <input type="email" name="mail" placeholder="E-posta" required />
+          <textarea name="mesaj" rows="4" placeholder="Mesajınız"></textarea>
+          <button type="submit" class="btn primary">Gönder</button>
+        </form>
+        <p class="form-info" id="formInfo" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© <span id="yil"></span> Kahveci Furkan İlbay — Tüm hakları saklıdır.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
